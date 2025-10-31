@@ -1,0 +1,21 @@
+<svg width="720" height="200" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">VigilEarth</title>
+  <desc id="desc">A simple logo with a stylized globe and a check mark representing vigilance.</desc>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1ea7fd"/>
+      <stop offset="100%" stop-color="#0e7ac7"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#0b1220"/>
+  <g transform="translate(40,30)">
+    <circle cx="70" cy="70" r="70" fill="url(#g)"/>
+    <path d="M20,70 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0" fill="none" stroke="#dff6ff" stroke-width="2" opacity="0.65"/>
+    <path d="M70,20 a50,50 0 0,0 0,100" fill="none" stroke="#dff6ff" stroke-width="2" opacity="0.65"/>
+    <path d="M30,55 C50,65 90,65 110,55" fill="none" stroke="#dff6ff" stroke-width="2" opacity="0.65"/>
+    <path d="M30,85 C50,75 90,75 110,85" fill="none" stroke="#dff6ff" stroke-width="2" opacity="0.65"/>
+    <path d="M50 75 L65 90 L100 50" fill="none" stroke="#0cf5a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="180" y="90" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="44" font-weight="700" fill="#ecf4ff">VigilEarth</text>
+  <text x="180" y="125" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" fill="#c7d6ff">Global Real‑Time Disaster Alerts & Visualization</text>
+</svg>
