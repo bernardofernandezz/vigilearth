@@ -1,0 +1,36 @@
+name: Deploy Backend
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'infrastructure/cdk/**'
+      - 'backend/**'
+      - '.github/workflows/deploy-backend.yml'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      - name: Install CDK deps
+        working-directory: infrastructure/cdk
+        run: npm ci
+      - name: CDK Synth
+        working-directory: infrastructure/cdk
+        run: npx cdk synth
+      - name: CDK Deploy
+        working-directory: infrastructure/cdk
+        run: npx cdk deploy --all --require-approval never

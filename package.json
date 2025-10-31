@@ -1,0 +1,15 @@
+{
+  "name": "disaster-alert-platform",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "infrastructure/cdk",
+    "frontend"
+  ],
+  "scripts": {
+    "setup": "npm run -w infrastructure/cdk ci && npm run -w frontend ci",
+    "build": "npm run -w infrastructure/cdk build && npm run -w frontend build",
+    "lint": "npm run -w frontend lint",
+    "deploy": "npm run -w infrastructure/cdk deploy"
+  }
+}

@@ -1,0 +1,49 @@
+type DisasterEvent {
+  event_id: ID!
+  type: String!
+  source: String!
+  timestamp: AWSDateTime!
+  lat: Float!
+  lon: Float!
+  geohash: String!
+  severity: Float
+  relevance_score: Float
+  region_code: String
+  summary: String
+  media_urls: [AWSURL!]
+}
+
+type Query {
+  eventsByType(type: String!, limit: Int): [DisasterEvent!]!
+  eventsByRegion(region_code: String!, limit: Int): [DisasterEvent!]!
+}
+
+type Mutation {
+  publishEvent(event: DisasterEventInput!): DisasterEvent!
+}
+
+input DisasterEventInput {
+  event_id: ID!
+  type: String!
+  source: String!
+  timestamp: AWSDateTime!
+  lat: Float!
+  lon: Float!
+  geohash: String!
+  severity: Float
+  relevance_score: Float
+  region_code: String
+  summary: String
+  media_urls: [AWSURL!]
+}
+
+type Subscription {
+  onNewEvent(type: String, region_code: String): DisasterEvent
+    @aws_subscribe(mutations: ["publishEvent"])
+}
+
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}

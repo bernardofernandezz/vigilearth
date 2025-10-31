@@ -1,0 +1,39 @@
+# Node
+node_modules/
+.next/
+.out/
+yarn.lock
+pnpm-lock.yaml
+package-lock.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+
+# CDK
+cdk.out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Coverage
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+dist/
+
+# Misc
+*.DS_Store

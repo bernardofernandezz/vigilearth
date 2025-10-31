@@ -1,0 +1,3 @@
+boto3==1.34.131
+onnxruntime==1.19.2
+numpy==1.26.4
